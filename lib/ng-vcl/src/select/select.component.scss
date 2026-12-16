@@ -1,5 +1,5 @@
-[popover] {
-  all: unset;
+.cdk-overlay-pane.vcl-select-panel {
+  max-height: min(100%, 20rem);
 }
 
 .pop-over {
