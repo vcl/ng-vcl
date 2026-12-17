@@ -38,6 +38,65 @@ class Account {
   form = new FormGroup({ country: new FormControl<string | string[]>('DE') });
 }
 
+@Component({
+  imports: [
+    ReactiveFormsModule,
+    VCLIconModule,
+    VCLSelectComponent,
+    VCLSelectListModule,
+  ],
+  template: `
+    <form [formGroup]="form">
+      <vcl-select>
+        <vcl-select-list formControlName="customerType">
+          @if (loaded()) {
+            <vcl-select-list-item [value]="1" label="Business" />
+          }
+        </vcl-select-list>
+      </vcl-select>
+      <select formControlName="nativeType">
+        @if (loaded()) {
+          <option [ngValue]="1">Business</option>
+        }
+      </select>
+    </form>
+  `,
+})
+class CustomerType {
+  loaded = signal(false);
+  form = new FormGroup({
+    customerType: new FormControl<number | string>(1),
+    nativeType: new FormControl<number | string>(1),
+  });
+}
+
+describe('customer type hydration', () => {
+  it('matches the native select when options arrive after initialization', async () => {
+    TestBed.configureTestingModule({ teardown: { destroyAfterEach: true } });
+    const fixture = TestBed.createComponent(CustomerType);
+    fixture.detectChanges();
+    const host = fixture.componentInstance;
+    const input: HTMLInputElement =
+      fixture.nativeElement.querySelector('input');
+    const native: HTMLSelectElement =
+      fixture.nativeElement.querySelector('select');
+    await fixture.whenStable();
+    expect(input.value).toBe('');
+    host.loaded.set(true);
+    await fixture.whenStable();
+    expect(host.form.value.customerType).toBe(1);
+    expect(native.selectedOptions[0].text).toBe('Business');
+    expect(input.value).toBe(native.selectedOptions[0].text);
+    host.form.reset({ customerType: '1', nativeType: '1' });
+    await fixture.whenStable();
+    expect(input.value).toBe('');
+    expect(native.selectedIndex).toBe(-1);
+    host.form.reset({ customerType: 1, nativeType: 1 });
+    await fixture.whenStable();
+    expect(input.value).toBe('Business');
+  });
+});
+
 describe('reactive select hydration', () => {
   let fixture: ComponentFixture<Account>;
   let account: Account;
@@ -53,6 +112,7 @@ describe('reactive select hydration', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     input = fixture.nativeElement.querySelector('input');
+    spyOn(account.select.selectList.valueChange, 'emit').and.callThrough();
     spyOn(account.select.selectList, 'onChange').and.callThrough();
     spyOn(account.select.selectList, 'onTouched').and.callThrough();
   }
@@ -64,6 +124,7 @@ describe('reactive select hydration', () => {
     expect(list.value).toEqual(value);
     expect(account.select.inputValue).withContext('resolved label').toBe(label);
     expect(input.value).withContext('rendered label').toBe(label);
+    expect(list.valueChange.emit).not.toHaveBeenCalled();
     expect(list.onChange).not.toHaveBeenCalled();
     expect(list.onTouched).not.toHaveBeenCalled();
     expect(account.form.pristine).toBeTrue();
