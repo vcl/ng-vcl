@@ -119,6 +119,7 @@
           "builder": "@angular-devkit/build-angular:karma",
           "options": {
             "main": "lib/ng-vcl/src/test.ts",
+            "styles": ["@angular/cdk/overlay-prebuilt.css", "lib/ng-vcl/src/test.scss"],
             "tsConfig": "lib/ng-vcl/tsconfig.spec.json",
             "karmaConfig": "lib/ng-vcl/karma.conf.js"
           }

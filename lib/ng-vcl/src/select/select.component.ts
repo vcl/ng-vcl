@@ -16,6 +16,8 @@ import {
   Injector,
   forwardRef,
   AfterContentInit,
+  afterNextRender,
+  AfterRenderRef,
   ViewEncapsulation,
 } from '@angular/core';
 import { Subscription, Subject } from 'rxjs';
@@ -81,6 +83,7 @@ export class VCLSelectComponent
 
   private stateChangedEmitter = new Subject<void>();
   private _valueChangeSub?: Subscription;
+  private pendingPosition?: AfterRenderRef;
   private _focused = false;
   prependedElements = 0;
 
@@ -302,7 +305,7 @@ export class VCLSelectComponent
         height: this.height,
         maxHeight: this.maxHeight,
         backdropClass: 'cdk-overlay-transparent-backdrop',
-        panelClass: ['pop-over'],
+        panelClass: ['pop-over', 'vcl-select-panel'],
         positionStrategy: this.overlay
           .position()
           .flexibleConnectedTo(this.elementRef)
@@ -320,6 +323,7 @@ export class VCLSelectComponent
               overlayY: 'bottom',
             },
           ])
+          .withGrowAfterOpen(true)
           .withPush(false),
       },
       ...configs
@@ -359,7 +363,8 @@ export class VCLSelectComponent
   }
 
   protected afterDetached(result) {
-    // this.selectList.highlightSelected(); // TODO uncomment when highlightSelected is implemented
+    this.pendingPosition?.destroy();
+    this.pendingPosition = undefined;
     this.afterClose.emit(this.selectList.value);
     if (!this.isDestroyed) {
       this.cdRef.markForCheck();
@@ -409,6 +414,16 @@ export class VCLSelectComponent
       return;
     }
     this.selectList.search = this.input.nativeElement.value;
+    if (this.isAttached && !this.pendingPosition) {
+      // Projected items apply their visibility bindings during change detection.
+      this.pendingPosition = afterNextRender(
+        () => {
+          this.pendingPosition = undefined;
+          this.updatePosition();
+        },
+        { injector: this.injector }
+      );
+    }
     this.searchValue.next(this.input.nativeElement.value);
   }
 

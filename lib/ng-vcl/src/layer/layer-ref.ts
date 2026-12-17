@@ -145,11 +145,11 @@ export abstract class LayerRef<
 
     this._currentConfig = this.createLayerConfig(config);
 
-    if (!this.overlayRef) {
-      const injector = this.injector;
-      const overlay = injector.get(Overlay);
-      this._overlayRef = overlay.create(this._currentConfig);
-
+    if (!this.isAttached) {
+      // CDK only attaches a replacement scroll strategy to a live overlay.
+      // On reopen, let the new OverlayRef bind its strategy before enabling it.
+      this._overlayRef?.dispose();
+      this._overlayRef = this._overlay.create(this._currentConfig);
     } else {
       if (this._currentConfig.scrollStrategy) {
         this._overlayRef.updateScrollStrategy(
