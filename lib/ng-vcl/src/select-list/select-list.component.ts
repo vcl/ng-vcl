@@ -343,8 +343,8 @@ export class VCLSelectListComponent
   onTouched: () => void = () => {};
 
   writeValue(value: any): void {
-    this.value = value;
-    this.valueChange.emit(value);
+    // A form write refreshes the view without selecting an item or closing the overlay.
+    this._value = value;
     this.stateChangedEmitter.next();
   }
   registerOnChange(fn: any): void {
@@ -354,6 +354,9 @@ export class VCLSelectListComponent
     this.onTouched = fn;
   }
   setDisabledState?(isDisabled: boolean): void {
-    this._cvaDisabled = isDisabled;
+    if (this._cvaDisabled !== isDisabled) {
+      this._cvaDisabled = isDisabled;
+      this.stateChangedEmitter.next();
+    }
   }
 }

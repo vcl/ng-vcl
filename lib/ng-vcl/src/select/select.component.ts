@@ -20,7 +20,7 @@ import {
   AfterRenderRef,
   ViewEncapsulation,
 } from '@angular/core';
-import { Subscription, Subject } from 'rxjs';
+import { merge, Subscription, Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { ESCAPE, UP_ARROW, DOWN_ARROW, TAB } from '@angular/cdk/keycodes';
 import { Overlay } from '@angular/cdk/overlay';
@@ -45,7 +45,8 @@ import { VCLInputFieldComponent } from '../input/input-field.component';
   styleUrls: ['select.component.scss'],
   encapsulation: ViewEncapsulation.None,
   exportAs: 'vclSelect',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  // Projected option text can change without a new item or select input.
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [
     // FormControlState,
     {
@@ -82,7 +83,7 @@ export class VCLSelectComponent
   }
 
   private stateChangedEmitter = new Subject<void>();
-  private _valueChangeSub?: Subscription;
+  private _listStateSub?: Subscription;
   private pendingPosition?: AfterRenderRef;
   private _focused = false;
   prependedElements = 0;
@@ -254,7 +255,6 @@ export class VCLSelectComponent
     if (this.selectList.selectionMode === 'single') {
       const items = this.selectList.items;
       const item = items.find(_item => this.selectList.value === _item.value);
-      const val = item?.label;
       return item ? item.label : this.placeholder || '';
     } else {
       const value = Array.isArray(this.selectList.value)
@@ -339,7 +339,11 @@ export class VCLSelectComponent
   }
 
   ngAfterContentInit(): void {
-    this._valueChangeSub = this.selectList.valueChange.subscribe(() => {
+    this._listStateSub = merge(
+      this.selectList.valueChange,
+      this.selectList.itemsChange,
+      this.selectList.stateChanged
+    ).subscribe(() => {
       this.cdRef.markForCheck();
       this.stateChangedEmitter.next();
     });
@@ -384,12 +388,9 @@ export class VCLSelectComponent
     }
   }
 
-  ngAfterViewInit() {
-    this.selectList.stateChanged.subscribe(this.stateChangedEmitter);
-  }
-
   ngOnDestroy() {
-    this._valueChangeSub && this._valueChangeSub.unsubscribe();
+    this._listStateSub?.unsubscribe();
+    this.stateChangedEmitter.complete();
     this.destroy();
   }
 
