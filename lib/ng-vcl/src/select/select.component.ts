@@ -17,7 +17,7 @@ import {
   forwardRef,
   AfterContentInit,
   afterNextRender,
-  AfterRenderRef,
+  type AfterRenderRef,
   ViewEncapsulation,
 } from '@angular/core';
 import { merge, Subscription, Subject } from 'rxjs';
