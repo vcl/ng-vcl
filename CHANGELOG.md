@@ -1,3 +1,14 @@
+## [3.4.8](https://github.com/vcl/ng-vcl/compare/v3.4.7...v3.4.8) (2026-12-19)
+
+**Compatibility** — The package now declares Angular `^22.2.4` (including `@angular/platform-browser`) and CDK `^22.2.5` as peers. The previous release declared Angular 20 despite building with Angular 22.
+
+### Bug Fixes
+
+* **layer:** bind scroll strategies to fresh overlays on reopen ([68c553a](https://github.com/vcl/ng-vcl/commit/68c553af17b36d0bfbfd4fdd6900445bd0c09a76))
+* **ng-vcl:** align published Angular and CDK peer ranges with Angular 22 ([8d05ca1](https://github.com/vcl/ng-vcl/commit/8d05ca11fd1aed04b66bfd11710ce0c646cb7c8f))
+* **select:** constrain dropdown height and reposition after filtering ([19713a4](https://github.com/vcl/ng-vcl/commit/19713a4fe1d884ca508e8fce0bed16706fbf4c9d))
+* **select:** fix docs build for type ref ([4792a19](https://github.com/vcl/ng-vcl/commit/4792a1926559ee33f20ae755e41ae9ef49f2083e))
+* **select:** synchronize selection with form values and dynamic options ([83ca467](https://github.com/vcl/ng-vcl/commit/83ca467cd17ee187afa1da806d1eb991187502cc))
 
 ## [3.4.5](https://github.com/vcl/ng-vcl/compare/v3.4.4...v3.4.5) (2026-08-24)
 
