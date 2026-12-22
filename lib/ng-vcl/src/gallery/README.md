@@ -78,3 +78,31 @@ Name            | Type              | Default  | Description
 Name            | Type              | Default  | Description
 --------------- | ----------------- | -------- | ---------------------
 `target`        | GalleryComponent  |          | gallery component (required if outside of it)
+`disabled`      | boolean           | false    | disable thumbnail activation only
+
+### Framed thumbnails
+
+Use the matching VCL gallery stylesheet with framed thumbnail support.
+Leave the host unmodified for the original appearance. Inside a gallery,
+put the following after the body. For a standalone strip supply `[target]`
+and wrap it in a `div.gallery`.
+
+```html
+<vcl-gallery-thumbnails
+  class="framed compact rounded"
+  style="--gallery-thumbnail-width: 5rem; --gallery-thumbnail-object-fit: cover">
+</vcl-gallery-thumbnails>
+```
+
+`framed` defaults to 7rem × 5rem with centered, contained images.
+`compact` uses 4rem × 3rem and tighter spacing. `rounded` increases
+the corner radius. Set equal width and height for squares.
+
+VCL accepts the following suffixes after `--gallery-thumbnail-` on the host:
+`width`, `height`, `padding`, `gap`, `border-width`, `border-color`,
+`border-radius`, `background-color`, `selected-border-color`, `hover-bg-color`,
+`focus-color` and `object-fit`. Use transparent borders for selection-only frames.
+
+Tab and Shift+Tab move focus. Enter and Space select the focused image.
+Give each image meaningful alt text for the button label. The selected button
+has `aria-pressed="true"`. Disabling the strip leaves body navigation available.

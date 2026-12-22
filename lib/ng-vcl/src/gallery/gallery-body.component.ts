@@ -4,6 +4,8 @@ import {
   ElementRef,
   Input,
   Optional,
+  Inject,
+  forwardRef,
   ViewChild,
   HostListener,
   Output,
@@ -17,6 +19,9 @@ import { NgStyle } from '@angular/common';
 import { VCLIconModule } from '../icon';
 import { VCLButtonComponent } from '../button/button.component';
 
+// Defer the parent reference because the gallery also queries its children.
+type GalleryTarget = GalleryComponent;
+
 @Component({
   selector: 'vcl-gallery-body',
   templateUrl: 'gallery-body.component.html',
@@ -26,7 +31,7 @@ import { VCLButtonComponent } from '../button/button.component';
 })
 export class GalleryBodyComponent implements AfterContentChecked {
   @Input()
-  target: GalleryComponent;
+  target: GalleryTarget;
 
   @Output() galleryImageClick = new EventEmitter<GalleryImageComponent>();
 
@@ -44,7 +49,9 @@ export class GalleryBodyComponent implements AfterContentChecked {
   private swipeTime?: number;
 
   constructor(
-    @Optional() parent: GalleryComponent,
+    @Optional()
+    @Inject(forwardRef(() => GalleryComponent))
+    parent: GalleryTarget,
     public elem: ElementRef
   ) {
     if (this.target == null) {

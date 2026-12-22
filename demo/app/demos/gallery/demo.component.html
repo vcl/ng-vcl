@@ -29,3 +29,42 @@
   </vcl-gallery>
 </div>
 <br><br>
+
+<h2>Framed thumbnails</h2>
+<p>Tab through the thumbnails and press Space or Enter to select an image.
+  Narrow the window to scroll the strip.</p>
+<div style="height: 24rem">
+  <vcl-gallery #photos>
+    <vcl-gallery-image image="https://picsum.photos/seed/land/640/360" alt="Landscape"></vcl-gallery-image>
+    <vcl-gallery-image image="https://picsum.photos/seed/tree/320/480" alt="Portrait"></vcl-gallery-image>
+    <vcl-gallery-image image="https://picsum.photos/seed/city/400/400" alt="Square"></vcl-gallery-image>
+    <vcl-gallery-body></vcl-gallery-body>
+    <vcl-gallery-thumbnails class="framed"></vcl-gallery-thumbnails>
+  </vcl-gallery>
+</div>
+
+<h3>Compact, rounded thumbnails for the same gallery</h3>
+<div class="gallery">
+  <vcl-gallery-thumbnails class="framed compact rounded" [target]="photos"></vcl-gallery-thumbnails>
+</div>
+<h3>Large squares with centered cropping</h3>
+<div class="gallery">
+  <vcl-gallery-thumbnails
+    class="framed"
+    [target]="photos"
+    style="--gallery-thumbnail-width: 9rem; --gallery-thumbnail-height: 9rem;
+           --gallery-thumbnail-object-fit: cover; --gallery-thumbnail-border-color: transparent">
+  </vcl-gallery-thumbnails>
+</div>
+<h3>Disabled strip</h3>
+<div class="gallery">
+  <vcl-gallery-thumbnails class="framed compact" [target]="photos" disabled></vcl-gallery-thumbnails>
+</div>
+<h3>Single image</h3>
+<div style="height: 22rem">
+  <vcl-gallery>
+    <vcl-gallery-image image="android-chrome-192x192.png" alt="VCL logo"></vcl-gallery-image>
+    <vcl-gallery-body></vcl-gallery-body>
+    <vcl-gallery-thumbnails class="framed rounded"></vcl-gallery-thumbnails>
+  </vcl-gallery>
+</div>
