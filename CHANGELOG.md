@@ -1,3 +1,14 @@
+# [3.5.0](https://github.com/vcl/ng-vcl/compare/v3.4.8...v3.5.0) (2026-12-23)
+
+### Bug Fixes
+
+* **gallery:** center responsive slides and synchronize projected images ([abbbb4a](https://github.com/vcl/ng-vcl/commit/abbbb4a8584348b01d498a64f5476a01f366ab89))
+* **gallery:** change gallery scroll icon ([f7f8477](https://github.com/vcl/ng-vcl/commit/f7f84775e653acb03f67e1f411a445185a0ebd4c))
+
+### Features
+
+* **gallery:** support accessible customizable thumbnail buttons ([e5e0743](https://github.com/vcl/ng-vcl/commit/e5e0743ddba75851b0a9b06a5f609b33129db679))
+
 ## [3.4.8](https://github.com/vcl/ng-vcl/compare/v3.4.7...v3.4.8) (2026-12-19)
 
 **Compatibility** — The package now declares Angular `^22.2.4` (including `@angular/platform-browser`) and CDK `^22.2.5` as peers. The previous release declared Angular 20 despite building with Angular 22.
