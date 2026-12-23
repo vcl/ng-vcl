@@ -43,7 +43,7 @@
     "@fortawesome/fontawesome-free": "^7.2.0",
     "@mdi/font": "^7.4.47",
     "@types/marked": "^5.0.2",
-    "@vcl/vcl": "^3.4.4",
+    "@vcl/vcl": "^3.5.0",
     "core-js": "^3.37.0",
     "document-register-element": "^1.14.10",
     "fuse.js": "^7.0.0",
