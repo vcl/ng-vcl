@@ -108,7 +108,14 @@ export class GalleryComponent implements AfterContentInit, AfterViewInit {
   }
 
   ngAfterContentInit() {
-    this.imageArray = this.images ? this.images.toArray() : [];
+    const syncImages = () => {
+      this.imageArray = this.images?.toArray() ?? [];
+      if (this.imageArray.length) {
+        this.selectImage(this.selectedImage);
+      }
+    };
+    syncImages();
+    this.images?.changes.subscribe(syncImages);
 
     let galleryBody = this.GalleryBodyComponent.elem.nativeElement;
     let galleryThumbnails = this.galleryThumbnailsComponent.elem.nativeElement;
@@ -133,11 +140,15 @@ export class GalleryComponent implements AfterContentInit, AfterViewInit {
 
   selectImage(index: number): void {
     if (index !== undefined) {
-      this.selectedImage = Math.max(0, Math.min(this.imageArray.length, index));
+      this.selectedImage = Math.max(
+        0,
+        Math.min(this.imageArray.length - 1, index)
+      );
     }
   }
 
   nextImage(): number {
+    if (!this.imageArray.length) return 0;
     let next = this.selectedImage + 1;
 
     if (!this.wrap) {
@@ -152,6 +163,7 @@ export class GalleryComponent implements AfterContentInit, AfterViewInit {
   }
 
   previousImage(): number {
+    if (!this.imageArray.length) return 0;
     let previous = this.selectedImage - 1;
 
     if (!this.wrap) {

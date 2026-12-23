@@ -1,3 +1,4 @@
+import { GalleryLayoutComponent } from './layout.component';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { DemoComponent } from './../../modules/demo/demo.module';
@@ -9,6 +10,7 @@ export function demo() {
     label: 'Gallery',
     tabs: {
       Demo: GalleryDemoComponent,
+      Layout: GalleryLayoutComponent,
       'README.md': {
         type: 'md',
         content: README,

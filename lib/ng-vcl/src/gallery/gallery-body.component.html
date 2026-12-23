@@ -16,13 +16,12 @@
 
   <div
     #imageContainer
-    [ngStyle]="imageContainerStyle"
+    [style.transform]="'translateX(' + -100 * target.selectedImage + '%)'"
     class="gallery-images-container">
-    @for (img of target?.imageArray; track $index; let idx = $index) {
+    @for (img of target.images; track $index; let idx = $index) {
       <img
         [attr.data-index]="idx"
         (click)="target.selectImage(idx); galleryImageClick.emit(img)"
-        (load)="imageLoaded()"
         [src]="img.image"
         [alt]="img.alt"
         class="gallery-image" />
